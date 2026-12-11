@@ -35,6 +35,10 @@ func (s *span) TraceID() (string, bool) {
 	return traceID.String(), traceID.IsValid()
 }
 
+func (s *span) IsSampled() bool {
+	return s.span.SpanContext().IsSampled()
+}
+
 func (s *span) Link(link spans.Span, fields ...spans.KeyValue) {
 	s.span.AddLink(otelTrace.Link{
 		SpanContext: link.(*span).span.SpanContext(), //nolint:forcetypeassert
